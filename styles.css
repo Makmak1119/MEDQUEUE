@@ -1,0 +1,250 @@
+/* styles.css */
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f8ff; /* Soothing light blue background */
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #4682b4; /* Steel blue for professional medical feel */
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Main Content */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Welcome Page - More Aesthetic */
+#welcome-page {
+    text-align: center;
+    background: linear-gradient(to bottom, #87cefa, #f0f8ff); /* Soothing gradient from sky blue to light blue */
+    padding: 40px;
+    border-radius: 10px;
+}
+
+#welcome-page h1 {
+    color: #4682b4; /* Matching steel blue */
+    font-size: 32px;
+}
+
+#welcome-page p {
+    font-size: 18px;
+    color: #555;
+}
+
+#welcome-page button {
+    background-color: #add8e6; /* Light blue button */
+    border: none;
+    color: #333;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+#welcome-page button:hover {
+    background-color: #87cefa; /* Slightly darker blue on hover */
+}
+
+/* Booking Page */
+#booking-page form {
+    display: flex;
+    flex-direction: column;
+}
+
+#booking-page label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#booking-page input, #booking-page select {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.date-selector {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.date-selector button {
+    background-color: #add8e6; /* Light blue */
+    border: none;
+    color: #333;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 1;
+    margin: 0 5px;
+    transition: background-color 0.3s;
+}
+
+.date-selector button.selected {
+    background-color: #4682b4; /* Steel blue */
+    color: white;
+}
+
+.date-selector button:hover {
+    background-color: #87cefa;
+}
+
+#confirm-btn {
+    background-color: #add8e6;
+    border: none;
+    color: #333;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+#confirm-btn:hover {
+    background-color: #87cefa;
+}
+
+/* Appointments Page */
+#appointments-page {
+    text-align: center;
+}
+
+#appointments-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+#appointments-list li {
+    background-color: #f0f8ff;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#appointments-list li button {
+    background-color: #ff6347; /* Tomato red for cancel */
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#appointments-list li button:hover {
+    background-color: #dc143c; /* Darker red */
+}
+
+/* Profile Page - Fully Functional */
+#profile-page {
+    text-align: center;
+}
+
+#profile-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+#profile-form input {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#create-account-btn, #login-btn {
+    background-color: #add8e6;
+    border: none;
+    color: #333;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+#create-account-btn:hover, #login-btn:hover {
+    background-color: #87cefa;
+}
+
+#profile-info {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* Navigation Bar */
+nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #4682b4; /* Steel blue */
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    text-decoration: underline;
+}
+
+/* Hide pages by default */
+.page {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease; /* Faster animation: 0.3s */
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 10px;
+    }
+
+    .date-selector {
+        flex-direction: column;
+    }
+
+    .date-selector button {
+        margin: 5px 0;
+    }
+}

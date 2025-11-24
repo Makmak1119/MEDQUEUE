@@ -1,0 +1,119 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDQUEUE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>MEDQUEUE</header>
+
+    <!-- Welcome Page -->
+    <div id="welcome-page" class="page container active">
+        <h1>Welcome to MEDQUEUE</h1>
+        <p>Your trusted companion for seamless medical appointments and queue management.</p>
+        <button onclick="navigateTo('booking-page')">Book an Appointment</button>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking-page" class="page container">
+        <h2>Appointment Booking</h2>
+        <form id="booking-form">
+            <label for="hospital">Choose a Hospital</label>
+            <select id="hospital" required>
+                <option value="">Select hospital</option>
+                <option value="Amang Rodriguez Memorial Medical Center - Marikina (public)">Amang Rodriguez Memorial Medical Center - Marikina (public)</option>
+                <option value="East Avenue Medical Center - Quezon City (public)">East Avenue Medical Center - Quezon City (public)</option>
+                <option value="Dr. Jose Fabella Memorial Hospital - Manila, Lope de Vega St.">Dr. Jose Fabella Memorial Hospital - Manila, Lope de Vega St.</option>
+                <option value="Jose R. Reyes Memorial Medical Center - Manila, San Lazaro Compound">Jose R. Reyes Memorial Medical Center - Manila, San Lazaro Compound</option>
+                <option value="National Children’s Hospital - Quezon City, E. Rodriguez Sr. Ave.">National Children’s Hospital - Quezon City, E. Rodriguez Sr. Ave.</option>
+                <option value="Lung Center of the Philippines - Quezon City, East Avenue">Lung Center of the Philippines - Quezon City, East Avenue</option>
+                <option value="National Kidney & Transplant Institute - Quezon City">National Kidney & Transplant Institute - Quezon City</option>
+                <option value="Philippine Heart Center - Quezon City">Philippine Heart Center - Quezon City</option>
+                <option value="Philippine Orthopedic Center - Quezon City, Maria Clara / Banawe">Philippine Orthopedic Center - Quezon City, Maria Clara / Banawe</option>
+                <option value="Quirino Memorial Medical Center - Quezon City, Project 4">Quirino Memorial Medical Center - Quezon City, Project 4</option>
+                <option value="St. Luke’s Medical Center (Quezon City) - Quezon City">St. Luke’s Medical Center (Quezon City) - Quezon City</option>
+                <option value="St. Luke’s Medical Center (Global City) - Taguig, BGC">St. Luke’s Medical Center (Global City) - Taguig, BGC</option>
+                <option value="Ospital ng Maynila Medical Center - Manila, Quirino Ave / Roxas Blvd">Ospital ng Maynila Medical Center - Manila, Quirino Ave / Roxas Blvd</option>
+                <option value="Santa Ana Hospital - Manila, New Panaderos Street">Santa Ana Hospital - Manila, New Panaderos Street</option>
+                <option value="San Lazaro Hospital - Manila, Santa Cruz">San Lazaro Hospital - Manila, Santa Cruz</option>
+                <option value="Manila Doctors Hospital - Ermita, Manila">Manila Doctors Hospital - Ermita, Manila</option>
+                <option value="Metropolitan Medical Center - Masangkay St., Tondo, Manila">Metropolitan Medical Center - Masangkay St., Tondo, Manila</option>
+                <option value="Tondo Medical Center - Manila, public hospital">Tondo Medical Center - Manila, public hospital</option>
+                <option value="Cardinal Santos Medical Center - San Juan, Metro Manila">Cardinal Santos Medical Center - San Juan, Metro Manila</option>
+                <option value="San Juan Medical Center - San Juan, Metro Manila">San Juan Medical Center - San Juan, Metro Manila</option>
+                <option value="St. Martin de Porres Charity Hospital - San Juan, Metro Manila">St. Martin de Porres Charity Hospital - San Juan, Metro Manila</option>
+                <option value="Adventist Medical Center Manila - Pasay / Manila">Adventist Medical Center Manila - Pasay / Manila</option>
+                <option value="Makati Medical Center - Makati, Amorsolo St.">Makati Medical Center - Makati, Amorsolo St.</option>
+                <option value="Makati Life Medical Center - Makati">Makati Life Medical Center - Makati</option>
+                <option value="Asian Hospital & Medical Center - Alabang / Muntinlupa (part of Metro Manila NCR)">Asian Hospital & Medical Center - Alabang / Muntinlupa (part of Metro Manila NCR)</option>
+                <option value="Ospital ng Makati - Makati, Sampaguita St.">Ospital ng Makati - Makati, Sampaguita St.</option>
+                <option value="Taguig City General Hospital - Taguig, C-6 Road, Hagonoy">Taguig City General Hospital - Taguig, C-6 Road, Hagonoy</option>
+                <option value="Taguig-Pateros District Hospital - Taguig / Pateros (Metro Manila)">Taguig-Pateros District Hospital - Taguig / Pateros (Metro Manila)</option>
+                <option value="Research Institute for Tropical Medicine (DOH facility) - in Metro Manila">Research Institute for Tropical Medicine (DOH facility) - in Metro Manila</option>
+                <option value="Rizal Medical Center - Pasig (public)">Rizal Medical Center - Pasig (public)</option>
+                <option value="Valenzuela Medical Center - Valenzuela City">Valenzuela Medical Center - Valenzuela City</option>
+            </select>
+
+            <label for="patient-name">Patient Name</label>
+            <input type="text" id="patient-name" placeholder="Enter patient name" required>
+
+            <label>Date Selector</label>
+            <div class="date-selector">
+                <button type="button" class="selected" onclick="selectDate(this, 'Today')">Today</button>
+                <button type="button" onclick="selectDate(this, 'Tomorrow')">Tomorrow</button>
+                <button type="button" onclick="selectCustomDate()">Choose Date</button>
+            </div>
+            <input type="date" id="custom-date" style="display: none; margin-top: 10px;">
+
+            <label for="time-selector">Time Selector</label>
+            <select id="time-selector" required>
+                <option value="">Select time</option>
+                <option value="Lunch 3:30 pm">Lunch 3:30 pm</option>
+                <option value="Morning 9:00 am">Morning 9:00 am</option>
+                <option value="Afternoon 1:00 pm">Afternoon 1:00 pm</option>
+                <option value="Evening 5:00 pm">Evening 5:00 pm</option>
+            </select>
+
+            <button type="button" id="confirm-btn" onclick="confirmReservation()">Confirm Your Reservation</button>
+        </form>
+    </div>
+
+    <!-- Appointments Page -->
+    <div id="appointments-page" class="page container">
+        <h2>My Appointments</h2>
+        <ul id="appointments-list"></ul>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile-page" class="page container">
+        <h2>Profile</h2>
+        <div id="profile-form">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+
+            <button type="button" id="create-account-btn" onclick="createAccount()">Create Account</button>
+            <button type="button" id="login-btn" onclick="login()">Login</button>
+        </div>
+        <div id="profile-info" style="display: none;">
+            <p>Welcome, <span id="logged-in-user"></span>!</p>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav>
+        <button onclick="navigateTo('welcome-page')">Home</button>
+        <button onclick="navigateTo('appointments-page')">Appointments</button>
+        <button onclick="navigateTo('profile-page')">Profile</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
